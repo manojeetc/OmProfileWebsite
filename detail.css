@@ -1,35 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&display=swap");
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
 :root {
+  --bg: #000000;
+  --surface: #090a0c;
+  --text: #f4f4f5;
+  --muted: #c4c6ca;
+  --line: #37393d;
+  --accent: #a9ccff;
+  --accent-deep: #d1e3ff;
+  --soft: #111316;
+  --profile-surface: #050607;
+  --dark: #f4f4f5;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --theme-bg: #000000;
+  --theme-surface: #090a0c;
+  --theme-text: #f4f4f5;
+  --theme-muted: #c4c6ca;
+  --theme-line: #37393d;
+  --theme-accent: #a9ccff;
+}
+
+:root[data-theme="light"] {
   --bg: #ffffff;
-  --surface: #fff;
+  --surface: #ffffff;
   --text: #1b1b1b;
   --muted: #5b6169;
   --line: #dcdfe3;
-  --accent: #8a1f2b;
-  --accent-deep: #6d1721;
-  --soft: #f3f2ef;
-  --profile-surface: #f3eddf;
+  --accent: #356ca8;
+  --accent-deep: #244e7d;
+  --soft: #f3f4f6;
+  --profile-surface: #f7f8fa;
   --dark: #16181c;
-  --font-display: "Georgia", "Iowan Old Style", "Times New Roman", serif;
-  --font-body: "Helvetica Neue", Arial, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --theme-bg: #ffffff;
+  --theme-surface: #f7f8fa;
+  --theme-text: #1b1b1b;
+  --theme-muted: #5b6169;
+  --theme-line: #dcdfe3;
+  --theme-accent: #356ca8;
 }
 
 :root[data-theme="dark"] {
-  --bg: #15171b;
-  --surface: #20242a;
-  --text: #f1f3f5;
-  --muted: #b3bac3;
-  --line: #3a414a;
-  --soft: #292e35;
-  --profile-surface: #2d302f;
-  --dark: #f1f3f5;
+  --bg: #000000;
+  --surface: #090a0c;
+  --text: #f4f4f5;
+  --muted: #c4c6ca;
+  --line: #37393d;
+  --accent: #a9ccff;
+  --accent-deep: #d1e3ff;
+  --soft: #111316;
+  --profile-surface: #050607;
+  --dark: #f4f4f5;
+  --theme-bg: #000000;
+  --theme-surface: #090a0c;
+  --theme-text: #f4f4f5;
+  --theme-muted: #c4c6ca;
+  --theme-line: #37393d;
+  --theme-accent: #a9ccff;
 }
 
 :root[data-theme="dark"] body { background: var(--bg); }
-:root[data-theme="dark"] .detail-header { background: #1b1f24; }
+:root[data-theme="dark"] .detail-header { background: #000; }
 :root[data-theme="dark"] .theme-toggle { color: var(--text); border-color: var(--line); background: var(--surface); }
 .page-nav { display: flex; align-items: center; gap: 16px; }
 .page-nav a { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
@@ -444,6 +479,174 @@ footer .site-footer-links a:hover { text-decoration: underline; text-underline-o
 footer a { color: var(--accent); font-weight: 750; }
 footer a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 
+/* Academic profile theme inspired by the reference site. */
+body {
+  color: var(--text) !important;
+  background: var(--bg) !important;
+  font-family: var(--font-body);
+  line-height: 1.65;
+}
+
+.detail-header {
+  background: #000 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #303236 !important;
+}
+
+:root[data-theme="light"] .detail-header { background: #fff !important; }
+
+.detail-nav { min-height: 82px; }
+.detail-nav > .theme-toggle { order: 2; margin-left: auto; }
+.detail-nav > .back { order: 3; margin-left: 12px; }
+.brand:not(.resume-brand)::after { content: "OM CHATTERJEE"; }
+.brand,
+.brand:not(.resume-brand)::after { color: var(--text); font-family: var(--font-body); }
+.page-nav { gap: clamp(14px, 2.2vw, 34px); }
+.page-nav a,
+.page-nav a[aria-current="page"] {
+  color: var(--text);
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.page-nav a:hover,
+.page-nav a[aria-current="page"] { color: var(--accent); }
+.theme-toggle { color: var(--text); border-color: var(--line); background: transparent; }
+.theme-toggle:hover { color: var(--bg); background: var(--text); border-color: var(--text); }
+.back { color: var(--accent); }
+
+h1, h2, h3, strong, .detail-section h2 { color: var(--text); }
+main a:not(.button):not([class*="button"]), footer a { color: var(--accent); }
+main a:not(.button):not([class*="button"]):hover, footer a:hover { color: var(--accent-deep); }
+main .hero,
+main .portfolio-hero,
+main .cv-hero {
+  color: var(--text);
+  background: var(--bg) !important;
+  border-color: var(--line) !important;
+}
+main .hero p,
+main .content,
+main .content .lead,
+main .summary,
+main .detail-section p,
+main .detail-section li { color: var(--muted); }
+main .detail-section,
+main .cv-section,
+main .skills-table td,
+main .skills-table th { border-color: var(--line) !important; }
+
+main .stat,
+main .card,
+main .post,
+main [class*="card"],
+main [class*="panel"],
+main .achievement-card,
+main .portfolio-card,
+main .highlight,
+main .input,
+main .step,
+main .figure,
+main .hero-visual,
+main .compatibility-card,
+main .architecture,
+main .question,
+main .hypothesis,
+main .notice,
+main .conclusion,
+main .meta-card,
+main .result-hero,
+main .omnix-card,
+main .ring-card,
+main .robot-card,
+main .hat-grid article,
+main .skills-table-wrap {
+  color: var(--text) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  border-radius: 2px;
+  box-shadow: none !important;
+}
+
+main .question,
+main .conclusion,
+main .hypothesis,
+main .notice { color: var(--text) !important; background: var(--surface) !important; border-color: var(--line) !important; }
+main .hero, header.hero, main .section { background: var(--bg) !important; }
+body a:not(.button):not([class*="button"]):not(.brand):not(.back) { color: var(--accent); }
+body h1, body h2, body h3 { color: var(--text) !important; }
+
+main .result-hero,
+main .section.alt,
+main .skill-filter,
+main .achievement-filter,
+main .portfolio-filter,
+main .archive-tools,
+main .cv-sidebar,
+main .cv-footer,
+footer {
+  color: var(--text) !important;
+  background: var(--bg) !important;
+  border-color: var(--line) !important;
+}
+
+main figure,
+main figcaption,
+main .cover figcaption,
+main .gallery figcaption {
+  color: var(--muted) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+
+main button:not(.theme-toggle),
+main .view-tab,
+main .portfolio-filter-button,
+main .portfolio-view-button,
+main .portfolio-column-button,
+main .skill-filter button,
+main .achievement-filter button {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+}
+main button[aria-pressed="true"],
+main .view-tab[aria-selected="true"] {
+  color: #000 !important;
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+main .skills-table,
+main .skills-table tbody,
+main .skills-table tr,
+main .skills-table td,
+main .skills-table th { color: var(--text); background: var(--bg) !important; }
+main .skills-table th { background: var(--surface) !important; }
+footer { border-top: 1px solid var(--line) !important; }
+
+:root[data-theme="light"] body { color: var(--text) !important; background: var(--bg) !important; }
+:root[data-theme="light"] .detail-header { border-bottom-color: var(--line) !important; }
+:root[data-theme="light"] main .hero,
+:root[data-theme="light"] main .portfolio-hero,
+:root[data-theme="light"] main .cv-hero,
+:root[data-theme="light"] main .result-hero,
+:root[data-theme="light"] main .section.alt,
+:root[data-theme="light"] main .skill-filter,
+:root[data-theme="light"] main .achievement-filter,
+:root[data-theme="light"] main .portfolio-filter,
+:root[data-theme="light"] main .archive-tools,
+:root[data-theme="light"] main .cv-sidebar,
+:root[data-theme="light"] main .cv-footer,
+:root[data-theme="light"] footer { background-color: var(--bg) !important; }
+
+@media (max-width: 720px) {
+  .detail-nav { min-height: 68px; }
+  .page-nav { gap: 10px; }
+  .page-nav a:not(.back) { display: none; }
+}
+
 @media (max-width: 720px) {
   .container { width: min(100% - 28px, 1000px); }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
@@ -460,4 +663,283 @@ footer a:hover { color: var(--accent-deep); text-decoration: underline; text-und
 }
 @media (max-width: 500px) {
   .meta, .stat-grid, .gallery { grid-template-columns: 1fr; }
+}
+
+/* Apply the reference palette after page-level styles while retaining page layouts. */
+body {
+  color: var(--theme-text) !important;
+  background: var(--theme-bg) !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+.detail-header,
+.nav {
+  color: var(--theme-text) !important;
+  background: var(--theme-bg) !important;
+  border-color: var(--theme-line) !important;
+}
+
+.detail-nav { min-height: 82px; }
+.brand:not(.resume-brand)::after { content: "OM CHATTERJEE"; }
+.brand,
+.brand:not(.resume-brand)::after,
+.resume-brand { color: var(--theme-text) !important; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important; }
+.page-nav { gap: clamp(14px, 2.2vw, 34px); }
+.page-nav a,
+.page-nav a[aria-current="page"],
+.nav-links a { color: var(--theme-text) !important; font-size: .92rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.page-nav a:hover,
+.page-nav a[aria-current="page"],
+.nav-links a:hover { color: var(--theme-accent) !important; }
+.theme-toggle { color: var(--theme-text) !important; border-color: var(--theme-line) !important; background: transparent !important; }
+.back { color: var(--theme-accent) !important; }
+
+h1, h2, h3 {
+  color: var(--theme-text) !important;
+  font-family: "Ubuntu", "Open Sans", sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -.015em;
+}
+body h1 { font-size: clamp(2rem, 3.2vw, 3rem) !important; line-height: 1.12; letter-spacing: -.025em; }
+body h2 { font-size: clamp(1.45rem, 2.4vw, 2rem) !important; line-height: 1.2; }
+body h3 { font-size: 1.12rem; line-height: 1.3; }
+body,
+body p,
+body li,
+body button,
+body input,
+body textarea { font-family: "Open Sans", Arial, sans-serif !important; }
+body h1,
+body h2,
+body h3,
+body .achievement-mark,
+body .stat strong,
+body .portfolio-card h2,
+body .cv-section h2 { font-family: "Ubuntu", "Open Sans", sans-serif !important; }
+body .achievement-mark { font-weight: 500 !important; letter-spacing: -.025em; }
+body .cv-hero h1 { font-size: 1.75rem !important; }
+body a:not(.button):not(.btn):not([class*="button"]):not(.publication-link):not(.brand):not(.back):not(.page-nav a):not(.nav-links a):not(.cv-sidebar a) { color: var(--theme-accent) !important; }
+body main a.project-link,
+body main a.status-link,
+body main a.portfolio-card-link,
+body main a.community-link { color: var(--theme-accent) !important; }
+body main a.publication-link {
+  color: #fff !important;
+  background: var(--theme-accent) !important;
+  border-color: var(--theme-accent) !important;
+}
+body main a.publication-link:hover,
+body main a.publication-link:focus-visible {
+  color: #fff !important;
+  background: var(--accent-deep) !important;
+  border-color: var(--accent-deep) !important;
+}
+.detail-header .page-nav a,
+.nav .nav-links a { color: var(--theme-text) !important; }
+.detail-header .page-nav a:hover,
+.nav .nav-links a:hover { color: var(--theme-accent) !important; }
+.cv-sidebar a { color: var(--theme-muted) !important; }
+.profile-rail { display: none; }
+body main p,
+body main li,
+body main .summary,
+body main .content { color: var(--theme-muted) !important; }
+
+header.hero,
+main .hero,
+main .section,
+main .portfolio-hero,
+main .cv-hero,
+main .result-hero,
+main .section.alt,
+main .skill-filter,
+main .achievement-filter,
+main .portfolio-filter,
+main .archive-tools,
+main .cv-footer,
+footer {
+  color: var(--theme-text) !important;
+  background: var(--theme-bg) !important;
+  border-color: var(--theme-line) !important;
+}
+
+body [class*="card"],
+body [class*="panel"],
+body [class*="visual"],
+body [class*="figure"],
+main .stat,
+main .post,
+main .input,
+main .step,
+main .question,
+main .hypothesis,
+main .notice,
+main .conclusion,
+main .architecture,
+main .skills-table-wrap,
+main .cv-sidebar,
+main .portfolio-view-toggle,
+main .portfolio-columns,
+main .card-columns,
+main .achievement-aside {
+  color: var(--theme-text) !important;
+  background: var(--theme-surface) !important;
+  border-color: var(--theme-line) !important;
+  box-shadow: none !important;
+}
+
+main figure,
+main figcaption,
+header.hero figure,
+header.hero figcaption,
+main .skills-table,
+main .skills-table tbody,
+main .skills-table tr,
+main .skills-table td,
+main .skills-table th {
+  color: var(--theme-text) !important;
+  background: var(--theme-bg) !important;
+  border-color: var(--theme-line) !important;
+}
+
+main button:not(.theme-toggle),
+body .button,
+body .btn,
+main .view-tab,
+main .portfolio-filter-button,
+main .portfolio-view-button,
+main .portfolio-column-button,
+main .card-column-button,
+main .skill-filter button,
+main .achievement-filter button {
+  color: var(--theme-text) !important;
+  background: var(--theme-surface) !important;
+  border-color: var(--theme-line) !important;
+}
+main button[aria-pressed="true"],
+main .view-tab[aria-selected="true"] {
+  color: #000 !important;
+  background: var(--theme-accent) !important;
+  border-color: var(--theme-accent) !important;
+}
+body .button,
+body .btn { color: var(--theme-text) !important; background: var(--theme-surface) !important; border-color: var(--theme-line) !important; }
+body .button.primary,
+body .btn.primary { color: #000 !important; background: var(--theme-accent) !important; border-color: var(--theme-accent) !important; }
+main .portfolio-view-toggle,
+main .portfolio-columns,
+main .card-columns { border-radius: 2px !important; }
+
+:root[data-theme="dark"] .cv-sidebar a,
+:root[data-theme="dark"] .cv-sidebar a:nth-child(even),
+:root[data-theme="dark"] .cv-sidebar a:hover,
+:root[data-theme="dark"] .cv-sidebar a:focus,
+:root[data-theme="dark"] .cv-sidebar a.is-active {
+  color: var(--theme-muted) !important;
+  background: transparent !important;
+  border-color: var(--theme-line) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+:root[data-theme="dark"] .cv-sidebar { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+:root[data-theme="dark"] .cv-heading-icon { color: var(--theme-accent) !important; }
+
+@media (max-width: 720px) {
+  .detail-nav { min-height: 68px; }
+  .page-nav { gap: 10px; }
+  .page-nav a:not(.back) { display: none; }
+}
+
+@media (min-width: 1050px) {
+  body.profile-rail-active { padding-left: 292px; }
+  body.profile-rail-active .container {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-inline: 12px;
+  }
+  body.profile-rail-active .profile-rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    display: flex;
+    width: 280px;
+    flex-direction: column;
+    padding: 46px 30px 28px;
+    overflow-y: auto;
+    color: var(--theme-text);
+    background: var(--theme-bg);
+    border-right: 1px solid var(--theme-line);
+  }
+  .profile-rail-photo { width: 144px; height: 144px; margin: 0 auto 20px; object-fit: cover; border: 1px solid var(--theme-line); border-radius: 50%; }
+  .profile-rail h2 { margin: 0; font-size: 1.65rem; line-height: 1.15; }
+  .profile-rail-role { margin: 7px 0 20px; color: var(--theme-muted); font-size: .86rem; }
+  .profile-rail-contact { display: grid; gap: 9px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .profile-rail-contact li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; align-items: start; color: var(--theme-muted); font-size: .8rem; }
+  .profile-rail-contact a { overflow-wrap: anywhere; color: var(--theme-accent) !important; }
+  .profile-rail-links { display: grid; margin-top: 8px; }
+  .profile-rail-links a { padding: 9px 0; color: var(--theme-muted) !important; border-top: 1px solid var(--theme-line); font-size: .9rem; }
+  .profile-rail-links a:hover { color: var(--theme-accent) !important; }
+  .profile-rail-active .detail-header { z-index: 10; }
+  .profile-rail-active:has(.cv-sidebar) .cv-sidebar { display: none; }
+  .profile-rail-active:has(.cv-sidebar) .cv-hero { display: block; }
+  .profile-rail-active:has(.cv-sidebar) .cv-layout {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 12px;
+  }
+  .profile-rail-active:has(.cv-sidebar) .cv-sheet { padding-bottom: 64px; }
+}
+
+@media (max-width: 1049px) {
+  body.profile-rail-active { padding-left: 0; }
+  body.profile-rail-active .profile-rail {
+    position: relative;
+    inset: auto;
+    display: grid;
+    width: auto;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 14px 20px 10px;
+    color: var(--theme-text);
+    background: var(--theme-bg);
+    border-right: 0;
+    border-bottom: 1px solid var(--theme-line);
+  }
+  .profile-rail-photo { grid-column: 1; grid-row: 1 / 3; width: 52px; height: 52px; margin: 0; }
+  .profile-rail h2 { grid-column: 2; grid-row: 1; align-self: end; margin: 0; font-size: 1.15rem; }
+  .profile-rail-role { grid-column: 2; grid-row: 2; margin: 0; font-size: .8rem; }
+  .profile-rail-contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 2px; }
+  .profile-rail-contact li { grid-template-columns: 18px minmax(0, auto); align-items: center; font-size: .76rem; }
+  .profile-rail-links { grid-column: 1 / -1; display: flex; gap: 0; margin: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .profile-rail-links a { flex: 0 0 auto; padding: 9px 12px; border-top: 1px solid var(--theme-line); border-right: 1px solid var(--theme-line); font-size: .82rem; white-space: nowrap; }
+  body.profile-rail-active .container { width: min(100% - 32px, 1000px); max-width: none; margin-inline: auto; padding-inline: 0; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-hero { position: static; width: auto; padding: 28px 0 24px; text-align: left; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-hero-grid { display: block; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-sidebar { display: none; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-layout { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-sheet { width: 100%; }
+  body.profile-rail-active:has(.cv-sidebar) .detail-nav > .resume-brand { display: none; }
+}
+
+@media (max-width: 700px) {
+  body.profile-rail-active .profile-rail { padding: 10px 14px 8px; }
+  .profile-rail-photo { width: 44px; height: 44px; }
+  .profile-rail-contact { gap: 3px 12px; padding: 0; list-style: none; }
+  .profile-rail-contact li { font-size: .7rem; }
+  .profile-rail-links a { padding: 8px 10px; font-size: .76rem; }
+  body.profile-rail-active:has(.cv-sidebar) .detail-nav { justify-content: flex-end; }
+  body.profile-rail-active:has(.cv-sidebar) .page-nav { width: auto; margin: 0; justify-content: flex-end; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-hero { padding: 24px 0 20px; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-hero .cv-portrait,
+  body.profile-rail-active:has(.cv-sidebar) .cv-hero .cv-contact-list { display: none; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-summary { font-size: 1rem; }
+  .achievements-page .achievement-intro { white-space: normal !important; }
+}
+
+@media (min-width: 701px) and (max-width: 1049px) {
+  .achievements-page .achievement-intro { white-space: normal !important; }
 }
