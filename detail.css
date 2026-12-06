@@ -946,6 +946,30 @@ main .card-columns { border-radius: 2px !important; }
   body.profile-rail-active:has(.cv-sidebar) .cv-hero .cv-contact-list { display: none; }
   body.profile-rail-active:has(.cv-sidebar) .cv-summary { font-size: 1rem; }
   .achievements-page .achievement-intro { white-space: normal !important; }
+  .achievements-page .achievement-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .achievements-page .achievement-card {
+    display: grid;
+    grid-template-columns: minmax(96px, 40%) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 4px;
+    min-width: 0;
+    padding: 14px;
+  }
+  .achievements-page .achievement-card .achievement-kicker { grid-column: 1; grid-row: 1; font-size: .56rem; line-height: 1.35; }
+  .achievements-page .achievement-card .achievement-mark {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    align-self: start;
+    font-size: clamp(1.05rem, 5vw, 1.45rem) !important;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+  }
+  .achievements-page .achievement-card h3 { grid-column: 2; grid-row: 1; min-width: 0; margin: 0 0 3px; font-size: 1rem; line-height: 1.25; }
+  .achievements-page .achievement-card p { grid-column: 2; grid-row: 2; min-width: 0; margin: 0; font-size: .78rem; line-height: 1.4; }
+  .achievements-page .achievement-card > a { grid-column: 2; grid-row: 3; align-self: end; margin-top: 8px; font-size: .78rem; }
 }
 
 @media (min-width: 701px) and (max-width: 1049px) {
