@@ -78,5 +78,14 @@
     });
   }, true);
 </script>
+<script>
+  if (!localStorage.getItem("om-theme")) {
+    document.documentElement.dataset.theme = "light";
+    const themeButton = document.querySelector("[data-theme-toggle]");
+    themeButton.textContent = "☾";
+    themeButton.setAttribute("aria-label", "Switch to dark mode");
+    themeButton.setAttribute("aria-pressed", "false");
+  }
+</script>
 <script src="../profile-rail.js" defer></script>
 </html>

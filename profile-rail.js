@@ -8,7 +8,7 @@ const pagePrefix = isPagesDirectory ? "" : "pages/";
 const homeHref = isPagesDirectory ? "../index.html" : "index.html";
 const profileImagePath = isPagesDirectory ? "../images/profile-headshot.png" : "images/profile-headshot.png";
 const profileImage = new URL(profileImagePath, window.location.href).href;
-const selectedTheme = localStorage.getItem("om-theme") === "light" ? "light" : "dark";
+const selectedTheme = localStorage.getItem("om-theme") === "dark" ? "dark" : "light";
 document.documentElement.dataset.theme = selectedTheme;
 
 let themeToggle = document.querySelector("[data-theme-toggle]");
@@ -55,6 +55,9 @@ const railNavigation = isHomePage
     <a href="${pagePrefix}project-portfolio.html">Projects</a>
     <a href="${pagePrefix}publications.html">Publications</a>
   `;
+const railTagKey = isHomePage
+  ? document.querySelector(".cv-tag-legend")?.outerHTML ?? ""
+  : "";
 
 profileRail.innerHTML = `
   <img class="profile-rail-photo" src="${profileImage}" alt="Portrait of Om Chatterjee">
@@ -67,6 +70,7 @@ profileRail.innerHTML = `
   <nav class="profile-rail-links" aria-label="${isHomePage ? "CV sections" : "Site sections"}">
     ${railNavigation}
   </nav>
+  ${isHomePage ? railTagKey : ""}
 `;
 
 document.body.classList.add("profile-rail-active");

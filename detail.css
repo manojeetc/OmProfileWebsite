@@ -5,24 +5,24 @@
 *::after { box-sizing: border-box; }
 
 :root {
-  --bg: #000000;
-  --surface: #090a0c;
-  --text: #f4f4f5;
-  --muted: #c4c6ca;
-  --line: #37393d;
-  --accent: #a9ccff;
-  --accent-deep: #d1e3ff;
-  --soft: #111316;
-  --profile-surface: #050607;
-  --dark: #f4f4f5;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #1b1b1b;
+  --muted: #5b6169;
+  --line: #dcdfe3;
+  --accent: #356ca8;
+  --accent-deep: #244e7d;
+  --soft: #f3f4f6;
+  --profile-surface: #f7f8fa;
+  --dark: #16181c;
   --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --theme-bg: #000000;
-  --theme-surface: #090a0c;
-  --theme-text: #f4f4f5;
-  --theme-muted: #c4c6ca;
-  --theme-line: #37393d;
-  --theme-accent: #a9ccff;
+  --theme-bg: #ffffff;
+  --theme-surface: #f7f8fa;
+  --theme-text: #1b1b1b;
+  --theme-muted: #5b6169;
+  --theme-line: #dcdfe3;
+  --theme-accent: #356ca8;
 }
 
 :root[data-theme="light"] {
@@ -740,6 +740,7 @@ body main a.publication-link:focus-visible {
 .nav .nav-links a:hover { color: var(--theme-accent) !important; }
 .cv-sidebar a { color: var(--theme-muted) !important; }
 .profile-rail { display: none; }
+.profile-rail .cv-tag-legend { margin: 20px 0 0; padding: 14px 0 0; border-top: 1px solid var(--theme-line); }
 body main p,
 body main li,
 body main .summary,
@@ -916,6 +917,7 @@ main .card-columns { border-radius: 2px !important; }
   .profile-rail-contact li { grid-template-columns: 18px minmax(0, auto); align-items: center; font-size: .76rem; }
   .profile-rail-links { grid-column: 1 / -1; display: flex; gap: 0; margin: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
   .profile-rail-links a { flex: 0 0 auto; padding: 9px 12px; border-top: 1px solid var(--theme-line); border-right: 1px solid var(--theme-line); font-size: .82rem; white-space: nowrap; }
+  .profile-rail .cv-tag-legend { grid-column: 1 / -1; margin: 5px 0 0; padding: 9px 0 0; }
   body.profile-rail-active .container { width: min(100% - 32px, 1000px); max-width: none; margin-inline: auto; padding-inline: 0; }
   body.profile-rail-active:has(.cv-sidebar) .cv-hero { position: static; width: auto; padding: 28px 0 24px; text-align: left; }
   body.profile-rail-active:has(.cv-sidebar) .cv-hero-grid { display: block; }
