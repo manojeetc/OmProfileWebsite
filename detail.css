@@ -741,6 +741,7 @@ body main a.publication-link:focus-visible {
 .cv-sidebar a { color: var(--theme-muted) !important; }
 .profile-rail { display: none; }
 .profile-rail .cv-tag-legend { margin: 20px 0 0; padding: 14px 0 0; border-top: 1px solid var(--theme-line); }
+.profile-rail-site-links { display: none; }
 body main p,
 body main li,
 body main .summary,
@@ -917,12 +918,17 @@ main .card-columns { border-radius: 2px !important; }
   .profile-rail-contact li { grid-template-columns: 18px minmax(0, auto); align-items: center; font-size: .76rem; }
   .profile-rail-links { grid-column: 1 / -1; display: flex; gap: 0; margin: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
   .profile-rail-links a { flex: 0 0 auto; padding: 9px 12px; border-top: 1px solid var(--theme-line); border-right: 1px solid var(--theme-line); font-size: .82rem; white-space: nowrap; }
+  .profile-rail-site-links { grid-column: 1 / -1; display: flex; gap: 0; margin: 0; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+  .profile-rail-site-links a { flex: 0 0 auto; padding: 9px 12px; color: var(--theme-text) !important; border: 1px solid var(--theme-line); border-right: 0; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+  .profile-rail-site-links a:last-child { border-right: 1px solid var(--theme-line); }
+  .profile-rail-site-links a:hover,
+  .profile-rail-site-links a:focus-visible { color: var(--theme-accent) !important; background: var(--theme-surface); }
   .profile-rail .cv-tag-legend { grid-column: 1 / -1; margin: 5px 0 0; padding: 9px 0 0; }
   body.profile-rail-active .container { width: min(100% - 32px, 1000px); max-width: none; margin-inline: auto; padding-inline: 0; }
   body.profile-rail-active:has(.cv-sidebar) .cv-hero { position: static; width: auto; padding: 28px 0 24px; text-align: left; }
   body.profile-rail-active:has(.cv-sidebar) .cv-hero-grid { display: block; }
   body.profile-rail-active:has(.cv-sidebar) .cv-sidebar { display: none; }
-  body.profile-rail-active:has(.cv-sidebar) .cv-layout { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
+  body.profile-rail-active:has(.cv-sidebar) .cv-layout { display: block; width: 100%; max-width: none; margin: 0; padding: 0 16px; }
   body.profile-rail-active:has(.cv-sidebar) .cv-sheet { width: 100%; }
   body.profile-rail-active:has(.cv-sidebar) .detail-nav > .resume-brand { display: none; }
 }

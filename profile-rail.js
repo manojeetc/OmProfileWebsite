@@ -58,6 +58,14 @@ const railNavigation = isHomePage
 const railTagKey = isHomePage
   ? document.querySelector(".cv-tag-legend")?.outerHTML ?? ""
   : "";
+const railSiteNavigation = isHomePage
+  ? `
+    <a href="${pagePrefix}achievements.html">Achievements</a>
+    <a href="${pagePrefix}skills.html">Skills</a>
+    <a href="${pagePrefix}project-portfolio.html">Projects</a>
+    <a href="${pagePrefix}publications.html">Publications</a>
+  `
+  : "";
 
 profileRail.innerHTML = `
   <img class="profile-rail-photo" src="${profileImage}" alt="Portrait of Om Chatterjee">
@@ -67,6 +75,7 @@ profileRail.innerHTML = `
     <li><span aria-hidden="true">✉</span><a href="mailto:om_chatterjee@outlook.com">om_chatterjee@outlook.com</a></li>
     <li><span aria-hidden="true">◇</span><a href="https://github.com/gandalfrepos/" target="_blank" rel="noopener">GitHub</a></li>
   </ul>
+  ${isHomePage ? `<nav class="profile-rail-site-links" aria-label="Portfolio pages">${railSiteNavigation}</nav>` : ""}
   <nav class="profile-rail-links" aria-label="${isHomePage ? "CV sections" : "Site sections"}">
     ${railNavigation}
   </nav>
