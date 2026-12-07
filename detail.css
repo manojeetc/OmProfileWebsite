@@ -718,11 +718,14 @@ body .portfolio-card h2,
 body .cv-section h2 { font-family: "Ubuntu", "Open Sans", sans-serif !important; }
 body .achievement-mark { font-weight: 500 !important; letter-spacing: -.025em; }
 body .cv-hero h1 { font-size: 1.75rem !important; }
-body a:not(.button):not(.btn):not([class*="button"]):not(.publication-link):not(.brand):not(.back):not(.page-nav a):not(.nav-links a):not(.cv-sidebar a) { color: var(--theme-accent) !important; }
+body a:not(.button):not(.btn):not([class*="button"]):not(.publication-link):not(.project-icon):not(.brand):not(.back):not(.page-nav a):not(.nav-links a):not(.cv-sidebar a) { color: var(--theme-accent) !important; }
 body main a.project-link,
 body main a.status-link,
 body main a.portfolio-card-link,
 body main a.community-link { color: var(--theme-accent) !important; }
+body main a.project-link.project-icon { color: #777d84 !important; }
+body main a.project-link.project-icon:hover,
+body main a.project-link.project-icon:focus-visible { color: #50565d !important; }
 body main a.publication-link {
   color: #fff !important;
   background: var(--theme-accent) !important;
